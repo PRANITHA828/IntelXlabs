@@ -4,7 +4,7 @@
 import React from 'react'
 import { useCharacters } from '../hooks/useCharacters'
 import Image from 'next/image'
-
+import { Character } from '../../lib/characters'
 
 export default function Characters() {
   const {
@@ -43,7 +43,7 @@ export default function Characters() {
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {data?.pages.map((page, i) => (
           <React.Fragment key={i}>
-            {page.results.map((character: any) => (
+            {page.results.map((character: Character) => (
               <div
                 key={character.id}
                 className="bg-white rounded-xl shadow-md hover:shadow-xl transition-shadow duration-300 overflow-hidden"
